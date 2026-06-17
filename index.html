@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="AI学习者的个人学习主页，整合学习路径、资源库、项目进度和每日计划。"
+    >
+    <title>AI学习者 | 个人学习仪表盘</title>
+    <link rel="preload" href="assets/ai-learning-hero.png" as="image">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>AI学习者</span>
+      </a>
+      <nav class="nav-links" aria-label="页面分区">
+        <a href="#paths">学习路径</a>
+        <a href="#resources">资源库</a>
+        <a href="#projects">项目进度</a>
+        <a href="#today">每日计划</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="AI学习主页首屏">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Personal AI Learning Command Center</p>
+          <h1>AI学习者</h1>
+          <p class="hero-copy">
+            把大模型、提示词、自动化和项目实践收束到一个清晰的学习节奏里。
+            今天学什么、做到哪一步、下一次如何升级，都在这里持续推进。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#paths">查看路径</a>
+            <a class="button ghost" href="#today">今日计划</a>
+          </div>
+          <div class="hero-metrics" aria-label="学习概览">
+            <article>
+              <span id="heroProgress">0%</span>
+              <p>总体完成度</p>
+            </article>
+            <article>
+              <span id="heroHours">0h</span>
+              <p>累计学习时长</p>
+            </article>
+            <article>
+              <span id="heroProjects">0</span>
+              <p>实践项目</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section overview" aria-labelledby="overview-title">
+        <div class="section-heading">
+          <p class="eyebrow">Overview</p>
+          <h2 id="overview-title">学习总览</h2>
+        </div>
+        <div class="summary-grid" id="summaryGrid"></div>
+      </section>
+
+      <section class="section split" id="paths" aria-labelledby="paths-title">
+        <div class="section-heading">
+          <p class="eyebrow">Roadmap</p>
+          <h2 id="paths-title">AI 学习路径</h2>
+        </div>
+        <div class="toolbar" role="group" aria-label="学习路径筛选">
+          <button class="chip is-active" type="button" data-path-filter="all">全部</button>
+          <button class="chip" type="button" data-path-filter="core">核心基础</button>
+          <button class="chip" type="button" data-path-filter="build">项目实践</button>
+          <button class="chip" type="button" data-path-filter="advanced">进阶能力</button>
+        </div>
+        <div class="path-grid" id="pathGrid"></div>
+      </section>
+
+      <section class="section resources" id="resources" aria-labelledby="resources-title">
+        <div class="section-heading wide">
+          <div>
+            <p class="eyebrow">Library</p>
+            <h2 id="resources-title">资源库</h2>
+          </div>
+          <label class="search">
+            <span class="sr-only">搜索资源</span>
+            <input id="resourceSearch" type="search" placeholder="搜索工具、课程、论文或关键词">
+          </label>
+        </div>
+        <div class="toolbar" role="group" aria-label="资源类型筛选">
+          <button class="chip is-active" type="button" data-resource-filter="all">全部</button>
+          <button class="chip" type="button" data-resource-filter="course">课程</button>
+          <button class="chip" type="button" data-resource-filter="tool">工具</button>
+          <button class="chip" type="button" data-resource-filter="paper">论文</button>
+          <button class="chip" type="button" data-resource-filter="practice">练习</button>
+        </div>
+        <div class="resource-list" id="resourceList"></div>
+      </section>
+
+      <section class="section projects" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <p class="eyebrow">Build</p>
+          <h2 id="projects-title">项目进度</h2>
+        </div>
+        <div class="project-board" id="projectBoard"></div>
+      </section>
+
+      <section class="section today" id="today" aria-labelledby="today-title">
+        <div class="section-heading">
+          <p class="eyebrow">Daily Loop</p>
+          <h2 id="today-title">每日计划</h2>
+        </div>
+        <div class="today-layout">
+          <div class="focus-panel">
+            <p class="panel-label">今日主线</p>
+            <h3>用一个小实验验证一个 AI 能力</h3>
+            <p>
+              保持节奏：先学一个概念，再做一个最小可运行案例，最后把经验写成复盘。
+            </p>
+            <div class="focus-meter" aria-label="今日任务完成进度">
+              <span id="todayPercent">0%</span>
+              <div><i id="todayBar"></i></div>
+            </div>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>AI学习者 · 个人 AI 学习主页</p>
+      <a href="#top">回到顶部</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
