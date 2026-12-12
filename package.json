@@ -1,0 +1,20 @@
+{
+  "name": "ai-eval-academy",
+  "version": "1.0.0",
+  "description": "EvalQuest · AI 评测工程师之路",
+  "scripts": {
+    "test": "node --test",
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "lucide-react": "^1.90.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.2",
+    "zod": "^4.6.7"
+  }
+}
